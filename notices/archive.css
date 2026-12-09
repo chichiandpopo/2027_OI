@@ -3,6 +3,7 @@
 .np-root[data-np=second-child]{--np-ink:#1d1712;--np-soft:#4a3d2c;--np-ac:#1d1712;--np-on:#f2c230;--np-gold:#8f2a12;--np-card:rgba(255,246,214,.6);--np-line:rgba(29,23,18,.22);--np-seg:rgba(255,246,214,.45);--np-fH:'Libre Caslon Text','Noto Serif KR',serif}
 .np-root[data-np=narziss]{--np-ink:#3b2e2a;--np-soft:#6b5a4c;--np-ac:#4e3550;--np-on:#fff8ea;--np-gold:#a8823e;--np-card:rgba(255,251,240,.82);--np-line:rgba(168,130,62,.35);--np-seg:rgba(255,251,240,.55);--np-fH:'Gowun Batang',serif}
 .np-root[data-np=othello]{--np-ink:#f3ebe1;--np-soft:#c9b8a8;--np-ac:#e2c26b;--np-on:#3a1c1f;--np-gold:#e2c26b;--np-card:rgba(60,32,36,.6);--np-line:rgba(226,194,107,.22);--np-seg:rgba(40,20,24,.45);--np-fH:'Song Myung',serif}
+.np-root[data-np=oi2027]{--np-ink:#f3ebe1;--np-soft:#c9b8a8;--np-ac:#e2c26b;--np-on:#3a1c1f;--np-gold:#e2c26b;--np-card:rgba(60,32,36,.6);--np-line:rgba(226,194,107,.22);--np-seg:rgba(40,20,24,.45);--np-fH:'Song Myung',serif}
 .np-root[data-np=agatha]{--np-ink:#2b1712;--np-soft:#8a7360;--np-ac:#b0242b;--np-on:#fffaf1;--np-gold:#a8854c;--np-card:#fffaf1;--np-line:#a8854c;--np-seg:rgba(255,250,241,.9);--np-fH:'Gowun Batang',serif}
 .np-root[data-np=fated]{--np-ink:#ebe4d6;--np-soft:#a9a397;--np-ac:#d6bb8a;--np-on:#141b2b;--np-gold:#a9875a;--np-card:#1c2538;--np-line:rgba(169,135,90,.4);--np-seg:rgba(28,37,56,.9);--np-fH:"Nanum Myeongjo",serif}
 .np-root[data-np=wooyoungwoo]{--np-ink:#1f3f6e;--np-soft:#5b7aa3;--np-ac:#3d76b8;--np-on:#fff;--np-gold:#5f9bd8;--np-card:rgba(251,253,255,.95);--np-line:rgba(61,118,184,.3);--np-seg:rgba(255,255,255,.85);--np-fH:'Jua','Noto Sans KR',sans-serif}
@@ -62,6 +63,7 @@ body.np-on .np-main{display:none!important}
 .np-root[data-np=agatha] .np-seg button.on,.np-tabs.np-root[data-np=agatha] button[aria-selected=true]{background:#ecd29c;border-color:#ecd29c;color:#4d1013}
 .np-root[data-np=agatha] .np-n{box-shadow:0 0 0 1px #a8854c,0 6px 18px rgba(0,0,0,.35);border-color:transparent}
 .np-root[data-np=othello] .np-n{backdrop-filter:blur(2px)}
+.np-root[data-np=oi2027] .np-n{backdrop-filter:blur(2px)}
 #np[data-np=agatha] .np-seg button{background:rgba(54,9,12,.45);border-color:rgba(236,210,156,.45);color:#f5e3ba}
 #np[data-np=agatha] .np-seg button.on{background:#ecd29c;border-color:#ecd29c;color:#4d1013}
 .np-root[data-np=oneiromancy]{--np-ink:#f0eadc;--np-soft:#b9b2a2;--np-ac:#c9a84c;--np-on:#0a0f2e;--np-gold:#e8c96a;--np-card:rgba(8,14,45,.65);--np-line:rgba(201,168,76,.3);--np-seg:rgba(8,14,45,.5);--np-fH:'Noto Serif KR',serif}
@@ -79,6 +81,7 @@ body.np-on .np-main{display:none!important}
 .np-tabs.np-root[data-np=agatha] button{background:transparent;border-color:transparent;color:#f5e3ba}
 .np-tabs.np-root[data-np=agatha] button[aria-selected=true]{background:transparent;color:#ecd29c;border-bottom-color:#ecd29c}
 .np-tabs.np-root[data-np=othello] button[aria-selected=true]{color:#e2c26b;border-bottom-color:#e2c26b}
+.np-tabs.np-root[data-np=oi2027] button[aria-selected=true]{color:#e2c26b;border-bottom-color:#e2c26b}
 .np-tabs.np-root[data-np=oneiromancy] button[aria-selected=true]{color:#e8c96a;border-bottom-color:#e8c96a}
 #np .np-tile{position:relative;min-width:0}
 #np .np-go{position:absolute;top:6px;right:6px;z-index:2;background:rgba(17,17,17,.68);color:#fff;font:700 11px 'Noto Sans KR',sans-serif;border-radius:999px;padding:4px 9px;text-decoration:none;line-height:1.2;backdrop-filter:blur(2px)}
