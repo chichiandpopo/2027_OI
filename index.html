@@ -219,6 +219,13 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Noto Sans 
 }
 .floor-title{text-align:center;color:var(--bronze-l);font-weight:700;letter-spacing:2px;margin:4px 0 4px;font-family:'Nanum Myeongjo',serif;}
 .seat-wc{display:flex;align-items:center;justify-content:center;color:#9fb4d8;border-radius:3px;flex:none;}
+.part-modal{position:fixed;inset:0;z-index:9999;background:rgba(10,3,4,.82);display:flex;align-items:center;justify-content:center;padding:16px;}
+.part-modal[hidden]{display:none;}
+.part-box{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:10px;background:#1a0a0c;box-shadow:0 10px 40px rgba(0,0,0,.6);border:1px solid rgba(201,162,74,.5);}
+.part-box img{display:block;width:100%;height:auto;}
+.part-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(201,162,74,.6);background:rgba(20,6,8,.8);color:#e8c977;font-size:15px;cursor:pointer;}
+.part-src{display:block;text-align:center;padding:10px;font-size:12px;color:#e8c977;text-decoration:none;}
+button.info-btn{cursor:pointer;font-family:inherit;line-height:inherit;}
 </style>
 <link rel="stylesheet" href="notices/archive.css">
 <script>/* 정산판 저장: 화면을 축소하면 얇은 선이 0px이 되어 이미지 저장이 실패하던 문제 방지 */
@@ -237,6 +244,7 @@ P.createPattern=function(img,rep){if(img&&('width' in img)&&(!img.width||!img.he
     <div class="info-row">
       <a href="https://x.com/newpro_OI?s=20" target="_blank" rel="noopener" class="info-btn">𝕏 공식 트위터</a>
       <a href="https://x.com/newpro_OI/status/2132347547192885399" target="_blank" rel="noopener" class="info-btn">🎁 재관람 혜택</a>
+      <button type="button" class="info-btn" onclick="document.getElementById('partModal').hidden=false">🗓 참여 일정</button>
     </div>
   </header>
 <nav class="np-tabs np-root" id="np-tabs" data-np="oi2027" aria-label="보기 선택"></nav>
@@ -752,5 +760,12 @@ applyFilter();
 <script src="notices/archive.js" defer></script>
 <script src="notices/events.js" defer></script>
 <script src="notices/seat-toggle.js" defer></script>
+<div id="partModal" class="part-modal" hidden onclick="this.hidden=true">
+  <div class="part-box" onclick="event.stopPropagation()">
+    <button type="button" class="part-x" onclick="document.getElementById('partModal').hidden=true" aria-label="닫기">✕</button>
+    <img src="img/participation.webp" alt="오셀로와 이아고 배우별 참여 일정 (1~12주차)">
+    <a class="part-src" href="https://x.com/newpro_OI/status/2132347440493932557" target="_blank" rel="noopener">공지 원문 보기 ↗</a>
+  </div>
+</div>
 </body>
 </html>
