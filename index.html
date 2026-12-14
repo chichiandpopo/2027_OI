@@ -133,9 +133,10 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-family:'Noto Sans 
 .bd-role-t{white-space:nowrap;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:19px;color:var(--bronze-l);letter-spacing:3px;text-indent:3px;text-align:center;line-height:1.1;}
 .bd-role-t small{display:block;font-family:'Cinzel',serif;font-size:8px;letter-spacing:3px;color:var(--bronze);font-weight:700;margin-top:5px;}
 .bd-cast{display:flex;justify-content:center;gap:12px;}
-.bd-cast{gap:8px;}
+.bd-cast{gap:10px 8px;flex-wrap:wrap;}
+.bd-break{flex-basis:100%;height:0;}
 .bd-cast .count-card{flex:0 0 calc((100% - (var(--n) - 1)*8px)/var(--n));max-width:130px;min-width:0;text-align:center;}
-.bd-cast[data-n="5"] .ac-name{font-size:11.5px;letter-spacing:1px;}.bd-cast[data-n="5"] .ac-cnt{font-size:.85em;}
+
 .ac-frame{position:relative;padding:4px;background:#0f1421;border:1.5px solid var(--bronze);box-shadow:inset 0 0 0 1px rgba(214,187,138,0.25);}
 .ac-frame .cn{position:absolute;width:7px;height:7px;background:var(--bronze-l);transform:rotate(45deg);z-index:2;}
 .ac-frame .cn.a{left:-4px;top:-4px;}.ac-frame .cn.b{right:-4px;top:-4px;}
@@ -421,8 +422,8 @@ document.getElementById('filters').innerHTML=
 const ROLE_EN={othello:'OTHELLO',iago:'IAGO'};
 const PHOTO={'고훈정':'gohunjeong','박규원':'parkgyuwon','박정원':'parkjeongwon','김지온':'gimjion','양지원':'yangjiwon','최석진':'choiseokjin','홍승안':'hongseungan','김경록':'gimkyungrok','곽민수':'gwakminsu'};
 const ph=a=>`<div class="ac-photo" style="background-image:url(photos/${PHOTO[a]||''}.webp)"></div>`;
-document.getElementById('countingSection').innerHTML=ROLES.map(r=>`<div class="bd-role"><span class="bd-role-t">${r.label}<small>${ROLE_EN[r.key]||''}</small></span></div><div class="bd-cast counting-box" id="box-${r.key}" data-n="${r.actors.length}" style="--n:${r.actors.length}">${
-  r.actors.map((a,i)=>`<div class="count-card" id="card-${r.key}-${i}"><div class="ac-frame"><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>${ph(a)}<div class="ac-name">${a}</div></div><div class="ac-cnt"><span id="cnt-${r.key}-${i}">0</span><span id="tot-${r.key}-${i}" class="cnt-of">/0</span></div>${JOIN_NOTE[ak(r.key,a)]?`<span class="ac-join">${JOIN_NOTE[ak(r.key,a)]}</span>`:''}</div>`).join('')
+document.getElementById('countingSection').innerHTML=ROLES.map(r=>`<div class="bd-role"><span class="bd-role-t">${r.label}<small>${ROLE_EN[r.key]||''}</small></span></div><div class="bd-cast counting-box" id="box-${r.key}" data-n="${r.actors.length}" style="--n:${Math.min(4,r.actors.length)}">${
+  r.actors.map((a,i)=>`<div class="count-card" id="card-${r.key}-${i}"><div class="ac-frame"><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>${ph(a)}<div class="ac-name">${a}</div></div><div class="ac-cnt"><span id="cnt-${r.key}-${i}">0</span><span id="tot-${r.key}-${i}" class="cnt-of">/0</span></div>${JOIN_NOTE[ak(r.key,a)]?`<span class="ac-join">${JOIN_NOTE[ak(r.key,a)]}</span>`:''}</div>${r.actors.length===5&&i===1?'<i class="bd-break"></i>':''}`).join('')
 }</div>`).join('');
 
 /* ===================================================================== */
