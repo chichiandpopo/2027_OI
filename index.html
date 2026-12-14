@@ -380,7 +380,7 @@ document.getElementById('filters').innerHTML=
 
 /* ---------- render: table ---------- */
 (function(){
-  let html=`<div class="row header-row"><div class="cell">날짜</div><div class="cell">요일</div><div class="cell">시간</div>${ROLES.map(r=>`<div class="cell">${r.label}</div>`).join('')}<div class="cell">좌석</div><div class="cell"></div></div>`;
+  let html=`<div class="row header-row"><div class="cell">날짜</div><div class="cell">요일</div><div class="cell">시간</div>${ROLES.map(r=>`<div class="cell">${r.label}</div>`).join('')}<div class="cell" style="line-height:1.2">좌석<small style="display:block;font-size:9.5px;font-weight:400;opacity:.75;margin-top:2px;white-space:nowrap">2층은 2-3-15</small></div><div class="cell"></div></div>`;
   if(!SHOW_LIST.length)html+=`<div class="no-show" style="padding:18px 8px;font-size:12px">캐스팅 스케줄이 공개되면 업데이트돼요 🐍</div>`;
   let prev=null;
   SHOW_LIST.forEach(s=>{
@@ -623,7 +623,7 @@ function updateMap(){
 /* ---------- seat input ---------- */
 function parseSeat(val){
   // 5-12 (1층) / 2층 3-15 / 1층 5열 12번 / 2-3-15 (층-열-번호)
-  const t=val.trim().replace(/\s+/g,'').replace(/[층열]/g,'-').replace(/번/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  const t=val.trim().replace(/\s+/g,'').replace(/[층열Ff]/g,'-').replace(/번/g,'').replace(/-+/g,'-').replace(/^-|-$/g,'');
   const p=t.split('-').map(x=>parseInt(x,10));
   if(p.some(isNaN))return null;
   let f=1,r,n;
